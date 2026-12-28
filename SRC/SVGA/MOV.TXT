@@ -1,0 +1,26 @@
+		    386/20	486/50
+		    PARADISE	CIRRUS VLB
+--------------------------------------------
+VIDEO MEMORY WRITE:
+--------------------------------------------
+mov al,[esi]	      288 ms	27 ms
+rep movsb	      170 ms	25 ms
+mov eax,[esi]	      109 ms	14 ms
+rep movsd	       85 ms	14 ms
+
+Overheads:
+--------------------------------------------
+nothing		        6 ms     0.6 ms
+ 8b w/o write	      180 ms	23 ms
+add 1 (no inc)	      177 ms	23 ms
+32b w/o write	       48 ms	 8 ms
+
+masked write:
+--------------------------------------------
+8bit		      315 ms	36 ms
+R32bit/W8bitOLD	      228 ms	27 ms
+R32W8noskip	      206 ms	24 ms
+R32W8skip32	      172 ms	19 ms
+R32W8skip32push	      180 ms	20 ms
+R32Wpolynom	      136 ms	16 ms
+R32Wpolynom/w/check   151 ms	17 ms

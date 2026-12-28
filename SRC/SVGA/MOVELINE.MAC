@@ -1,0 +1,178 @@
+;-------------------------------------------------+
+;MOVELINE.MAC                                     |
+;(c)1995 by PietroArts                            |
+;                                                 |
+;Macro for PutShape                               |
+;-------------------------------------------------+
+
+;20-APR-95 03:46
+;Moves one line from source to video (dst). Bank Switch Must NOT occur!
+;Bytes 0 are masked (not writted)
+;Input:
+;  ESI: src
+;  EDI: dst
+;  ECX: # of bytes to copy
+;Destroys:
+;EAX, EDX, (ECX=0), (ESI,EDI are moved past last moved byte)
+;
+; Makes from every SRC DWORD polynom and writes widest it can (32b/16b/8b)
+
+MACRO	MOVELINE
+LOCAL	Lmov,L??XX,LXXXX,Lskipwrite,more$1, more$2,more$3,more$4,more$5, \
+	more$6,more0,more0or1,more2, \
+	L???0,L??X0,L?XX0,LXXX0,L?0X0,LX0X0,L00X0,L??00,L0X00,LX000,L0XX0, \
+	L??0X,L?X0X,LXX0X,L?00X,LX00X,L000X,L?0XX,LX0XX,L00XX,L0XXX,L0X0X, \
+	LXX00, Lmovedwhole, $$nullwide
+
+	NOJUMPS
+;------------------------------------------------------
+	shr	ecx,1			;hi bit of # of more move
+	pushf
+	shr	ecx,1			;lo bit of # of more move
+	pushf
+	jz	$$nullwide
+Lmov:	mov	eax,[esi]
+	or	eax,eax
+	jz	Lskipwrite
+	mov	edx,eax
+	ror	edx,16
+	or	al,al
+	jz	L???0
+	or	ah,ah
+	jz	L??0X
+L??XX:	or	dl,dl
+	jz	L?0XX
+	or	dh,dh
+	jz	L0XXX
+LXXXX:	mov	[edi],eax
+Lskipwrite:	add	esi,4
+	add	edi,4
+	dec	ecx
+	jnz	Lmov
+
+$$nullwide:
+	popf			;b2
+	jnc	more0or1
+	popf			;b1
+	jnc	more2
+;copy 3 bytes more
+	mov	eax,[esi]
+	or	al,al
+	jz	more$1
+	mov	[edi],al
+more$1:	or	ah,ah
+	jz	more$2
+	mov	[edi+1],ah
+more$2:	shr	eax,16
+	or	al,al
+	jz	more$3
+	mov	[edi+2],al
+more$3:	add	esi,3
+	add	edi,3
+	jmp	more0
+
+more0or1:
+	popf
+	jnc	more0
+;copy 1 byte more
+	mov	al,[esi]
+	or	al,al
+	jz	more$4
+	mov	[edi],al
+more$4:	inc	esi
+	inc	edi
+	jmp	more0
+
+;copy 2 bytes more
+more2:	mov	ax,[esi]
+	or	ax,ax
+	jz	more$6
+	or	al,al
+	jz	more$5			;?? !=0, ?0=x0
+	mov	[edi],al
+	or	ah,ah
+	jz	more$6
+more$5:	mov	[edi+1],ah
+more$6:	add	esi,2
+	add	edi,2
+
+;nothing more to copy
+more0:
+	jmp	Lmovedwhole
+;----------------------------------
+L???0:	or	ah,ah
+	jz	L??00
+L??X0:	or	dl,dl
+	jz	L?0X0
+L?XX0:	or	dh,dh
+	jz	L0XX0
+LXXX0:	mov	[edi+1],ah
+	mov	[edi+2],dx
+	jmp	Lskipwrite
+;----------------------------------
+L?0X0:	or	dh,dh
+	jz	L00X0
+LX0X0:	mov	[edi+1],ah
+	mov	[edi+3],dh
+	jmp	Lskipwrite
+L00X0:	mov	[edi+1],ah
+	jmp	Lskipwrite
+;----------------------------------
+L??00:	or	dl,dl
+	jz	LX000		;?000, but it can't be 0000
+;NEW!
+	or	dh,dh
+	jnz	LXX00
+L0X00:	mov	[edi+2],dl
+	jmp	Lskipwrite
+;----------------------------------
+LXX00:	mov	[edi+2],dx
+	jmp	Lskipwrite
+;----------------------------------
+LX000:	mov	[edi+3],dh
+	jmp	Lskipwrite
+;----------------------------------
+L0XX0:	shr	eax,8
+	mov	[edi+1],ax
+	jmp	Lskipwrite
+;----------------------------------
+L??0X:	or	dl,dl
+	jz	L?00X
+L?X0X:	or	dh,dh
+	jz	L0X0X
+LXX0X:	mov	[edi],al
+	mov	[edi+2],dx
+	jmp	Lskipwrite
+;----------------------------------
+L?00X:	or	dh,dh
+	jz	L000X
+LX00X:	mov	[edi],al
+	mov	[edi+3],dh
+	jmp	Lskipwrite
+;----------------------------------
+L000X:	mov	[edi],al
+	jmp	Lskipwrite
+;----------------------------------
+L?0XX:	or	dh,dh
+	jz	L00XX
+LX0XX:	mov	[edi],ax
+	mov	[edi+3],dh
+	jmp	Lskipwrite
+;----------------------------------
+L00XX:	mov	[edi],ax
+	jmp	Lskipwrite
+;----------------------------------
+L0XXX:	mov	[edi],ax
+	mov	[edi+2],dl
+	jmp	Lskipwrite
+;----------------------------------
+L0X0X:	mov	[edi],al
+	mov	[edi+2],dl
+	jmp	Lskipwrite
+	JUMPS
+Lmovedwhole:
+
+ENDM
+
+
+

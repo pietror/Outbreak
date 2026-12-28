@@ -1,0 +1,2 @@
+mkimg.c(10): Warning! W202: Symbol 'f' has been defined, but not referenced
+mkimg.c(95): Warning! W301: No prototype found for 'GetYSize'

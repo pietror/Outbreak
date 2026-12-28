@@ -1,0 +1,14 @@
+world\worldmap.cpp(46): Warning! W665: (col 34) temporary object used to initialize a non-constant reference 
+world\worldmap.cpp(601): Warning! W665: (col 42) temporary object used to initialize a non-constant reference 
+world\worldmap.cpp(613): Warning! W665: (col 42) temporary object used to initialize a non-constant reference 
+world\worldmap.cpp(726): Warning! W665: (col 50) temporary object used to initialize a non-constant reference 
+world\worldmap.cpp(734): Warning! W665: (col 42) temporary object used to initialize a non-constant reference 
+world\worldmap.cpp(784): Warning! W665: (col 98) temporary object used to initialize a non-constant reference 
+world\worldmap.cpp(789): Warning! W665: (col 98) temporary object used to initialize a non-constant reference 
+world\worldmap.cpp(794): Warning! W665: (col 98) temporary object used to initialize a non-constant reference 
+world\worldmap.cpp(799): Warning! W665: (col 98) temporary object used to initialize a non-constant reference 
+world\worldmap.cpp(833): Warning! W665: (col 66) temporary object used to initialize a non-constant reference 
+world\worldmap.cpp(879): Warning! W665: (col 66) temporary object used to initialize a non-constant reference 
+world\worldmap.cpp(899): Warning! W665: (col 66) temporary object used to initialize a non-constant reference 
+world\worldmap.cpp(923): Warning! W665: (col 98) temporary object used to initialize a non-constant reference 
+world\worldmap.cpp(942): Warning! W665: (col 50) temporary object used to initialize a non-constant reference 

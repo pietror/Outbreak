@@ -1,0 +1,5 @@
+tga.c(134): Warning! W202: Symbol 'rpos' has been defined, but not referenced
+tga.c(134): Warning! W202: Symbol 'wpos' has been defined, but not referenced
+tga.c(134): Warning! W202: Symbol 'y' has been defined, but not referenced
+tga.c(134): Warning! W202: Symbol 'ry' has been defined, but not referenced
+tga.c(163): Warning! W202: Symbol 'Treshold' has been defined, but not referenced

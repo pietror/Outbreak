@@ -1,0 +1,3 @@
+xmkimg.c(9): Warning! W202: Symbol 'f' has been defined, but not referenced
+xmkimg.c(33): Warning! W202: Symbol 'images' has been defined, but not referenced
+xmkimg.c(33): Warning! W202: Symbol 'nexty' has been defined, but not referenced

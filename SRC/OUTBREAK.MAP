@@ -1,0 +1,23 @@
+WATCOM Linker Version 10.0
+Copyright by WATCOM International Corp. 1985, 1994. All rights reserved.
+Created on:       95/08/05 07:53:07
+Warning(1027): file clib3r.lib(xmsg): redefinition of __EXIT_WITH_MSG_ ignored
+Warning(1027): file clib3r.lib(cstrt386): redefinition of ___BEGTEXT ignored
+Warning(1027): file clib3r.lib(cstrt386): redefinition of __NULLAREA ignored
+Warning(1027): file clib3r.lib(cstrt386): redefinition of __GDAPTR ignored
+Warning(1027): file clib3r.lib(cstrt386): redefinition of __D16INFOSEG ignored
+Warning(1027): file clib3r.lib(cstrt386): redefinition of __X386_ZERO_BASE_SELECTOR ignored
+Warning(1027): file clib3r.lib(cstrt386): redefinition of _CSTART_ ignored
+Warning(1027): file clib3r.lib(cstrt386): redefinition of __EXIT_ ignored
+Warning(1027): file clib3r.lib(cstrt386): redefinition of __GETDS ignored
+Error(2030): file clib3r.lib(cstrt386): multiple starting addresses found
+Executable Image: OUTBREAK.EXE
+creating a Rational Systems executable
+
+
+                        +--------------------+
+                        |   Libraries Used   |
+                        +--------------------+
+
+C:\WATCOM\.\lib386\dos\clib3r.lib
+C:\WATCOM\.\lib386\plib3r.lib
